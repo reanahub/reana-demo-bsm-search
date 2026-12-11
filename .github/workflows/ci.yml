@@ -15,24 +15,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: 3.12
-
-      - name: Install Python dependencies
-        run: |
-          pip install --upgrade pip
-          pip install reana-client
-          pip install reana-commons
-
       - name: Build analysis environment image
         run:
           docker build -f environments/reana-demo-bsm-search/Dockerfile -t
           reanahub/reana-demo-bsm-search .
 
-      - name: Validate workflow specification file
-        run: reana-client validate
+      - name: Validate workflow spec
+        uses: reanahub/reana-github-actions/local-validate@v1
+        with:
+          reana_specs: reana.yaml
 
       - name: Test whether the ROOT version is well 6
         run:
